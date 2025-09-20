@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:natuvo/widgets/product_section.dart';
 import 'widgets/pet_section.dart';
 import 'widgets/category_section.dart';
 
@@ -48,6 +49,7 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 20),
               // hapus const disini
               CategorySection(),
+              ProductSection(),
             ],
           ),
         ),

@@ -35,7 +35,57 @@ class PetSection extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.menu, size: 26, color: Colors.black87),
+                // 🔽 Ubah jadi tombol toggle menu
+                GestureDetector(
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(20),
+                        ),
+                      ),
+                      builder: (context) {
+                        return Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ListTile(
+                              leading: const Icon(Icons.person_outline),
+                              title: const Text("Profile"),
+                              onTap: () {},
+                            ),
+                            ListTile(
+                              leading: const Icon(Icons.shopping_bag_outlined),
+                              title: const Text("My Orders"),
+                              onTap: () {},
+                            ),
+                            ListTile(
+                              leading: const Icon(Icons.settings_outlined),
+                              title: const Text("Settings"),
+                              onTap: () {},
+                            ),
+                            ListTile(
+                              leading: const Icon(
+                                Icons.logout,
+                                color: Colors.red,
+                              ),
+                              title: const Text(
+                                "Logout",
+                                style: TextStyle(color: Colors.red),
+                              ),
+                              onTap: () {},
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  child: const Icon(
+                    Icons.menu,
+                    size: 26,
+                    color: Colors.black87,
+                  ),
+                ),
                 const Spacer(),
                 Text(
                   "NATUVO",
